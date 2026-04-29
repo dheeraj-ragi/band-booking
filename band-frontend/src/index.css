@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  /* Band photo starts below navbar — keep in sync with Navbar min-height */
+  --site-header-offset: 7.75rem;
+  /* Vertical focal point (lower % = anchor closer to top of photo — slight upward shift) */
+  --photo-bg-y: 10%;
+  /* Nudges the photo layer upward when negative */
+  --photo-layer-y: -1rem;
+  color: #f8fafc;
+  background-color: #050508;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #050508;
+  color: #f8fafc;
+}
+
+/* Fixed Jammers band photo — below header so faces are not cropped under nav */
+.site-bg-root {
+  position: fixed;
+  top: var(--site-header-offset);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Photo: top of image = top of area under header (heads sit flush under nav) */
+.site-bg-photo {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  transform: translateX(-50%);
+  transform-origin: center top;
+  background-color: #0a0a0f;
+  background-image: url("/images/jammers-band.png");
+  background-size: cover;
+  background-position: center var(--photo-bg-y);
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 1024px) {
+  .site-bg-photo {
+    /* Slightly taller paint box on wide screens; still anchored from top */
+    height: 105%;
+    min-height: 100%;
+  }
+}
+
+/* Light scrim so text/UI stay readable while the photo shows through */
+.site-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 8, 0.5) 0%,
+      rgba(5, 5, 8, 0.18) 42%,
+      rgba(5, 5, 8, 0.55) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(5, 5, 8, 0.72) 0%,
+      rgba(5, 5, 8, 0.12) 48%,
+      rgba(5, 5, 8, 0.5) 100%
+    ),
+    radial-gradient(
+      ellipse 100% 60% at 50% -10%,
+      rgba(88, 28, 135, 0.2),
+      transparent 55%
+    );
+}
+
+#root {
+  isolation: isolate;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+.app-content {
+  position: relative;
+  z-index: 10;
+}
+
+.animated-bg {
+  position: fixed;
+  top: var(--site-header-offset);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+  opacity: 0.45;
+}
+
+.animated-bg::before,
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: floatGlow 14s ease-in-out infinite;
+}
+
+.animated-bg::before {
+  top: -12rem;
+  left: -10rem;
+  background: rgba(168, 85, 247, 0.22);
+}
+
+.animated-bg::after {
+  right: -12rem;
+  bottom: -16rem;
+  background: rgba(225, 29, 72, 0.18);
+  animation-delay: -7s;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.premium-heading {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatGlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -20px) scale(1.08);
+  }
+}
